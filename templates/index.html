@@ -1,0 +1,293 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stationery Shop v3</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff7ec; --ink: #3b2f6b; --pink: #ff6fa5; --yellow: #ffd24d;
+    --mint: #3cc7a0; --sky: #5ab8ff; --lilac: #a98bff; --orange: #ff9a4d;
+    --text: #2b2540; --muted: #7a7394; --ok: #14935f; --bad: #d6336c;
+    --card: #ffffff; --line: #efe3d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Nunito", "Segoe UI", system-ui, sans-serif; color: var(--text);
+    background-color: var(--bg);
+    background-image: radial-gradient(#f3d9b8 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+    min-height: 100vh;
+  }
+  h1, h2 { font-family: "Fredoka", "Segoe UI", sans-serif; }
+  .hidden { display: none !important; }
+
+  header {
+    background: var(--ink); color: #fff; padding: 16px 22px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    border-bottom: 8px solid transparent;
+    border-image: repeating-linear-gradient(90deg, var(--pink) 0 40px, var(--yellow) 40px 80px, var(--mint) 80px 120px, var(--sky) 120px 160px, var(--lilac) 160px 200px) 1;
+  }
+  header h1 { margin: 0; font-size: 1.5rem; letter-spacing: .5px; }
+  header h1::before { content: "✏️ "; }
+  #who { margin-right: 10px; font-weight: 700; color: var(--yellow); }
+
+  nav { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 22px 4px; max-width: 980px; margin: 0 auto; }
+  nav button {
+    border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 700; color: #fff;
+    box-shadow: 0 4px 0 rgba(0,0,0,.18); transition: transform .12s, box-shadow .12s;
+  }
+  nav button:nth-child(1) { background: var(--sky); }
+  nav button:nth-child(2) { background: var(--mint); }
+  nav button:nth-child(3) { background: var(--orange); }
+  nav button:nth-child(4) { background: var(--pink); }
+  nav button:nth-child(5) { background: var(--lilac); }
+  nav button:hover { transform: translateY(-2px); }
+  nav button.on { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.18); outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  button {
+    font: inherit; font-weight: 700; cursor: pointer; border: 0; color: #fff;
+    background: var(--ink); padding: 10px 18px; border-radius: 12px;
+    box-shadow: 0 4px 0 rgba(0,0,0,.2); transition: transform .12s, box-shadow .12s;
+  }
+  button:hover { transform: translateY(-2px); }
+  button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.2); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+  header button { background: var(--pink); }
+
+  main { max-width: 980px; margin: 0 auto; padding: 18px 22px 40px; }
+  section {
+    position: relative; background: var(--card); border: 2px solid var(--line); border-radius: 18px;
+    padding: 26px 22px 20px; margin-bottom: 22px; box-shadow: 6px 6px 0 var(--line);
+  }
+  section.tab::before {
+    content: ""; position: absolute; top: -12px; left: 28px; width: 90px; height: 24px;
+    background: rgba(255, 210, 77, .8); transform: rotate(-3deg); border-radius: 3px;
+  }
+  h2 { margin: 0 0 14px; font-size: 1.3rem; color: var(--ink); }
+
+  label { display: block; margin: 12px 0 5px; font-size: .88rem; font-weight: 700; color: var(--muted); }
+  input, select {
+    width: 100%; padding: 11px 12px; border: 2px solid var(--line); border-radius: 12px;
+    font: inherit; background: #fffdf9; transition: border-color .15s;
+  }
+  input:focus, select:focus { border-color: var(--lilac); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; } .row > * { flex: 1 1 150px; }
+
+  .table-wrap { overflow-x: auto; border-radius: 12px; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .94rem; }
+  th { background: var(--yellow); color: var(--ink); text-align: left; padding: 10px 12px; white-space: nowrap; font-family: "Fredoka", sans-serif; }
+  th:first-child { border-radius: 12px 0 0 0; } th:last-child { border-radius: 0 12px 0 0; }
+  td { padding: 10px 12px; border-bottom: 1px dashed var(--line); white-space: nowrap; }
+  tr:nth-child(even) td { background: #fff9f0; }
+  tr:hover td { background: #eef7ff; }
+
+  .msg { margin-top: 12px; font-weight: 700; } .msg.ok { color: var(--ok); } .msg.bad { color: var(--bad); }
+  .bill {
+    font-family: "Courier New", monospace; background: #fffbe0; border: 2px dashed #d3b94a;
+    padding: 16px; white-space: pre-wrap; margin-top: 14px; border-radius: 6px; transform: rotate(-.6deg);
+    box-shadow: 4px 4px 0 rgba(0,0,0,.08);
+  }
+
+  .stats { display: flex; gap: 16px; flex-wrap: wrap; }
+  .stat { flex: 1 1 200px; padding: 16px; border-radius: 16px; color: #fff; font-weight: 700; box-shadow: 0 5px 0 rgba(0,0,0,.15); }
+  .stat:nth-child(1) { background: var(--sky); } .stat:nth-child(2) { background: var(--mint); }
+  .stat b { display: block; font: 600 2.2rem "Fredoka", sans-serif; }
+
+  #loginView {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: linear-gradient(135deg, #ffe3ef 0%, #e6f3ff 50%, #fff3c9 100%);
+  }
+  #login { width: 100%; max-width: 380px; margin: 0; text-align: center; transform: rotate(-1deg); }
+  #login h2 { font-size: 1.6rem; }
+  #login h2::before { content: "📒"; display: block; font-size: 2.6rem; margin-bottom: 6px; }
+  #login label { text-align: left; }
+  #login button { width: 100%; background: var(--pink); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div id="loginView">
+  <section id="login">
+    <h2>Stationery Shop</h2>
+    <label for="user">Username</label><input id="user" autocomplete="username">
+    <label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password">
+    <p><button onclick="doLogin()">Log in</button></p>
+    <div id="loginMsg" class="msg bad"></div>
+  </section>
+</div>
+
+<div id="appView" class="hidden">
+  <header><h1>Stationery Shop</h1><span><span id="who"></span> <button onclick="doLogout()">Log out</button></span></header>
+  <nav id="nav">
+    <button data-tab="products" class="on">📦 Products</button>
+    <button data-tab="addProduct">➕ Add product</button>
+    <button data-tab="customers">👥 Customers</button>
+    <button data-tab="sale">🧾 New sale</button>
+    <button data-tab="reports">📊 Reports</button>
+  </nav>
+  <main>
+    <section id="products" class="tab"><h2>Products and stock</h2><div class="table-wrap"><table id="productTable"></table></div></section>
+
+    <section id="addProduct" class="tab hidden"><h2>Add product</h2>
+      <label for="pName">Product name</label><input id="pName">
+      <label for="pCat">Category</label><select id="pCat"></select>
+      <div class="row">
+        <div><label for="pCost">Cost price</label><input id="pCost" type="number" step="0.01" min="0"></div>
+        <div><label for="pPrice">Selling price</label><input id="pPrice" type="number" step="0.01" min="0"></div>
+        <div><label for="pStock">Opening stock</label><input id="pStock" type="number" min="0"></div>
+        <div><label for="pReorder">Reorder level</label><input id="pReorder" type="number" min="0"></div>
+      </div>
+      <p><button onclick="addProduct()">Save product</button></p><div id="pMsg" class="msg"></div>
+    </section>
+
+    <section id="customers" class="tab hidden"><h2>Customers</h2>
+      <div class="row">
+        <div><label for="cName">Name</label><input id="cName"></div>
+        <div><label for="cPhone">Phone</label><input id="cPhone"></div>
+        <div><label for="cEmail">Email (optional)</label><input id="cEmail"></div>
+      </div>
+      <p><button onclick="addCustomer()">Save customer</button></p><div id="cMsg" class="msg"></div>
+      <div class="table-wrap"><table id="customerTable"></table></div>
+    </section>
+
+    <section id="sale" class="tab hidden"><h2>New sale</h2>
+      <div class="row">
+        <div><label for="sEmp">Employee</label><select id="sEmp"></select></div>
+        <div><label for="sPhone">Customer phone (blank = walk-in)</label><input id="sPhone"></div>
+        <div><label for="sMode">Payment mode</label><select id="sMode"><option>Cash</option><option>UPI</option><option>Card</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="sProd">Product</label><select id="sProd"></select></div>
+        <div><label for="sQty">Quantity</label><input id="sQty" type="number" min="1" value="1"></div>
+      </div>
+      <p><button onclick="addToCart()">Add to bill</button></p>
+      <div class="table-wrap"><table id="cartTable"></table></div>
+      <p><button onclick="finishSale()">Finish sale</button></p>
+      <div id="sMsg" class="msg"></div><div id="bill" class="bill hidden"></div>
+    </section>
+
+    <section id="reports" class="tab hidden"><h2>Reports</h2>
+      <div class="stats"><div class="stat">Bills today<b id="rBills">0</b></div><div class="stat">Sales today<b id="rTotal">0</b></div></div>
+      <h2 style="margin-top:22px">Low stock</h2><div class="table-wrap"><table id="lowTable"></table></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let cart = [], productList = [];
+
+async function api(url, method = "GET", body) {
+  const res = await fetch(url, {
+    method, credentials: "same-origin", cache: "no-store",
+    headers: { "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error(data.error || "Something went wrong");
+  return data;
+}
+function msg(id, text, ok) { const e = $(id); e.textContent = text; e.className = "msg " + (ok ? "ok" : "bad"); }
+function table(id, cols, rows) {
+  $(id).innerHTML = "<tr>" + cols.map(c => `<th>${c[0]}</th>`).join("") + "</tr>" +
+    (rows.length ? rows.map(r => "<tr>" + cols.map(c => `<td>${r[c[1]] ?? ""}</td>`).join("") + "</tr>").join("")
+                 : `<tr><td colspan="${cols.length}">Nothing here yet</td></tr>`);
+}
+
+// ----- login (the login page always shows first) -----
+function showApp(name) {
+  $("who").textContent = name;
+  $("loginView").classList.add("hidden");
+  $("loginView").style.display = "none";
+  $("appView").classList.remove("hidden");
+  $("appView").style.display = "block";
+}
+async function doLogin() {
+  $("loginMsg").textContent = "";
+  try {
+    const r = await api("/api/login", "POST", { username: $("user").value, password: $("pass").value });
+    let name = $("user").value;
+    try { const me = await api("/api/me"); name = me.name || me.username || r.name || r.username || name; } catch (e) {}
+    showApp(name);
+    loadAll();
+  } catch (e) { $("loginMsg").textContent = e.message; }
+}
+async function loadAll() {
+  try { await Promise.all([loadProducts(), loadCategories(), loadCustomers(), loadEmployees()]); }
+  catch (e) { console.error(e); }
+}
+async function doLogout() {
+  try { await api("/api/logout", "POST"); } catch (e) {}
+  location.reload();
+}
+
+// ----- tabs -----
+$("nav").addEventListener("click", e => {
+  const tab = e.target.dataset.tab; if (!tab) return;
+  document.querySelectorAll(".tab").forEach(s => s.classList.add("hidden"));
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("on"));
+  $(tab).classList.remove("hidden"); e.target.classList.add("on");
+  if (tab === "reports") loadReports();
+  if (tab === "sale" || tab === "products") loadProducts();
+});
+
+// ----- products -----
+async function loadProducts() {
+  productList = await api("/api/products");
+  table("productTable", [["ID","product_id"],["Name","product_name"],["Category","category_name"],["Price","selling_price"],["Stock","stock_quantity"]], productList);
+  $("sProd").innerHTML = productList.map(p => `<option value="${p.product_id}">${p.product_name} (stock ${p.stock_quantity})</option>`).join("");
+}
+async function loadCategories() {
+  const cats = await api("/api/categories");
+  $("pCat").innerHTML = cats.map(c => `<option value="${c.category_id}">${c.category_name}</option>`).join("");
+}
+async function addProduct() {
+  try {
+    await api("/api/products", "POST", { name: $("pName").value, category_id: $("pCat").value, cost: $("pCost").value, price: $("pPrice").value, stock: $("pStock").value, reorder: $("pReorder").value });
+    msg("pMsg", "Product saved", true); ["pName","pCost","pPrice","pStock","pReorder"].forEach(i => $(i).value = ""); loadProducts();
+  } catch (e) { msg("pMsg", e.message, false); }
+}
+
+// ----- customers / employees -----
+async function loadCustomers() { table("customerTable", [["Name","name"],["Phone","phone"],["Email","email"]], await api("/api/customers")); }
+async function loadEmployees() { const e = await api("/api/employees"); $("sEmp").innerHTML = e.map(x => `<option value="${x.employee_id}">${x.name}</option>`).join(""); }
+async function addCustomer() {
+  try {
+    await api("/api/customers", "POST", { name: $("cName").value, phone: $("cPhone").value, email: $("cEmail").value });
+    msg("cMsg", "Customer saved", true); ["cName","cPhone","cEmail"].forEach(i => $(i).value = ""); loadCustomers();
+  } catch (e) { msg("cMsg", e.message, false); }
+}
+
+// ----- sale -----
+function drawCart() {
+  table("cartTable", [["Product","name"],["Qty","quantity"],["Price","price"],["Amount","amount"]], cart);
+}
+function addToCart() {
+  const p = productList.find(x => x.product_id == $("sProd").value); const q = parseInt($("sQty").value);
+  if (!p || !(q > 0)) return msg("sMsg", "Pick a product and a quantity above 0", false);
+  const have = cart.filter(c => c.product_id == p.product_id).reduce((a, c) => a + c.quantity, 0);
+  if (have + q > p.stock_quantity) return msg("sMsg", `Only ${p.stock_quantity} ${p.product_name} in stock`, false);
+  cart.push({ product_id: p.product_id, name: p.product_name, quantity: q, price: p.selling_price, amount: (p.selling_price * q).toFixed(2) });
+  msg("sMsg", "", true); drawCart();
+}
+async function finishSale() {
+  try {
+    const r = await api("/api/sales", "POST", { employee_id: $("sEmp").value, phone: $("sPhone").value, payment_mode: $("sMode").value, items: cart.map(c => ({ product_id: c.product_id, quantity: c.quantity })) });
+    $("bill").classList.remove("hidden");
+    $("bill").textContent = `BILL #${r.sale_id}   ${r.date}\nCustomer: ${r.customer}\n` + r.lines.map(l => `${l.name}  ${l.qty} x ${l.price} = ${(l.qty * l.price).toFixed(2)}`).join("\n") + `\nTOTAL: ${r.total.toFixed(2)} (${r.mode})`;
+    msg("sMsg", "Sale saved", true); cart = []; drawCart(); loadProducts();
+  } catch (e) { msg("sMsg", e.message, false); }
+}
+
+// ----- reports -----
+async function loadReports() {
+  const t = await api("/api/today"); $("rBills").textContent = t.bills; $("rTotal").textContent = t.total;
+  table("lowTable", [["Product","product_name"],["Stock","stock_quantity"],["Reorder level","reorder_level"]], await api("/api/low-stock"));
+}
+$("pass").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+</script>
+</body>
+</html>
